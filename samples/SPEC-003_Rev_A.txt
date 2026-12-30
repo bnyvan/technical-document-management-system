@@ -1,0 +1,8 @@
+TDMS DEMO ONLY
+Document: SPEC-003
+Title: Material Specification
+Revision: A
+Material: Aluminum 6061 (example)
+Finish: Anodized
+Thickness: 4 mm
+Not for manufacturing.
