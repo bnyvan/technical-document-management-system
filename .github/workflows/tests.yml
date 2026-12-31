@@ -1,24 +1,111 @@
-name: Tests
-on: [push, pull_request]
+
+name: TDMS Regression Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-  test:
+  sqlite:
+    name: SQLite Regression Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ghostscript
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run SQLite regression tests
+        run: |
+          python -m pytest -v --tb=short \
+            --junitxml=test-results-sqlite.xml
+
+      - name: Upload SQLite test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqlite-test-results
+          path: test-results-sqlite.xml
+          if-no-files-found: warn
+          retention-days: 14
+
+  postgresql:
+    name: PostgreSQL 16 Regression Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
     services:
       postgres:
         image: postgres:16
         env:
           POSTGRES_DB: tdms_test
-          POSTGRES_USER: tdms
-          POSTGRES_PASSWORD: test
-        ports: ['5432:5432']
-        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+          POSTGRES_USER: tdms_test
+          POSTGRES_PASSWORD: tdms_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tdms_test -d tdms_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      TDMS_TEST_DATABASE_URL: postgresql+psycopg://tdms_test:tdms_test@127.0.0.1:5432/tdms_test
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - run: pip install -r requirements.txt
-      - run: python -m pytest -q
-      - run: python -m pytest -q
-        env:
-          TDMS_TEST_DATABASE_URL: postgresql+psycopg://tdms:test@localhost:5432/tdms_test
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ghostscript
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run PostgreSQL regression tests
+        run: |
+          python -m pytest -v --tb=short \
+            --junitxml=test-results-postgresql.xml
+
+      - name: Upload PostgreSQL test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: postgresql-test-results
+          path: test-results-postgresql.xml
+          if-no-files-found: warn
+          retention-days: 14
