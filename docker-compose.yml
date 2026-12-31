@@ -25,7 +25,7 @@ services:
       TDMS_RETENTION_DAYS: ${TDMS_RETENTION_DAYS:-3650}
       TDMS_ADMIN_PASSWORD: ${TDMS_ADMIN_PASSWORD:-123456}
     ports:
-      - "127.0.0.1:8001:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - tdms-data:/app/data
 volumes:

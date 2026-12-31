@@ -30,3 +30,24 @@ backup-*/
 *.zip
 .vscode/
 .idea/
+
+# Additional database files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Backup and database exports
+backups/
+*.sql.gz
+*.tar.gz
+
+# Generated test reports
+test-results*.xml
+test-results/
+playwright-report/
+
+# Local Python environments
+venv/

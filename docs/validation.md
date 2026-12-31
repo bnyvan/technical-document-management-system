@@ -190,7 +190,7 @@ The Windows deployment demonstrated:
 - Successful PostgreSQL container startup.
 - Healthy PostgreSQL service.
 - Successful application container startup.
-- Browser access through localhost port 8001.
+- Browser access through localhost port 8000.
 - Access to interactive Swagger API documentation.
 
 The deployment uses persistent volumes for database records and physical files.

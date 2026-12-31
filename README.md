@@ -390,10 +390,10 @@ When the application is running:
 
 | Documentation | URL |
 |---|---|
-| Application | http://127.0.0.1:8001 |
-| Swagger UI | http://127.0.0.1:8001/docs |
-| ReDoc | http://127.0.0.1:8001/redoc |
-| OpenAPI specification | http://127.0.0.1:8001/openapi.json |
+| Application | http://127.0.0.1:8000 |
+| Swagger UI | http://127.0.0.1:8000/docs |
+| ReDoc | http://127.0.0.1:8000/redoc |
+| OpenAPI specification | http://127.0.0.1:8000/openapi.json |
 
 ### Representative API Endpoints
 
@@ -464,7 +464,7 @@ Never commit `.env`, personal credentials, application databases or private back
 
 ### 3. Build and Start
 
-Stop previous TDMS containers occupying port 8001.
+Ensure port 8000 is available before starting the application.
 
 Run:
 
@@ -484,11 +484,11 @@ The PostgreSQL container should become healthy and the TDMS application containe
 
 Application:
 
-http://127.0.0.1:8001
+http://127.0.0.1:8000
 
 Swagger UI:
 
-http://127.0.0.1:8001/docs
+http://127.0.0.1:8000/docs
 
 ### 6. View Application Logs
 
@@ -830,9 +830,9 @@ All sample documents are synthetic demonstration data.
 
 ## Author
 
-**Van Bich Nhi**
+**Britney Van Bich Nhi**
 
-Computer Science graduate
+Computer Science graduate - York University
 
 GitHub: [bnyvan](https://github.com/bnyvan)
 
